@@ -1,0 +1,274 @@
+/* One accent colour, system font, no animations. */
+:root {
+    --accent: #1f5fa6;
+    --accent-dark: #174a82;
+    --text: #1f2933;
+    --muted: #5f6b7a;
+    --border: #dde1e6;
+    --page: #f6f7f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--page);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* Header and navigation */
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+header a,
+header button {
+    color: var(--accent);
+    background: white;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin: 0;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+header a:hover,
+header button:hover {
+    background: #eef4fb;
+}
+
+/* Page layout and cards */
+main {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px 40px;
+}
+
+body[data-page="login"] main {
+    max-width: 400px;
+    margin-top: 10vh;
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin: 0 0 16px;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin: 0 0 12px;
+}
+
+h3 {
+    font-size: 1rem;
+    margin: 0 0 6px;
+}
+
+section,
+form,
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+section .card {
+    background: #fafbfc;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+p {
+    margin: 0 0 8px;
+}
+
+code {
+    background: #eef1f4;
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+/* Forms */
+label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #b9c2cc;
+    border-radius: 6px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+input[type="file"] {
+    padding: 6px;
+}
+
+textarea {
+    min-height: 90px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 9px 16px;
+    margin: 12px 8px 0 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--accent-dark);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Tables: the list scrolls sideways on a small screen instead of squeezing */
+#article-list {
+    overflow-x: auto;
+}
+
+#article-list table {
+    min-width: 560px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    border-bottom: 1px solid #e6e9ed;
+    padding: 9px 10px;
+    vertical-align: top;
+}
+
+th {
+    background: #f0f3f6;
+    font-weight: 600;
+}
+
+table.scores {
+    max-width: 360px;
+    margin-bottom: 10px;
+}
+
+/* Small labels and messages */
+.status {
+    display: inline-block;
+    padding: 1px 10px;
+    border-radius: 999px;
+    background: #e8eef5;
+    color: var(--accent-dark);
+    font-size: 0.9rem;
+}
+
+.status.failed {
+    background: #fdecec;
+    color: #9b1c1c;
+}
+
+.message {
+    padding: 10px 12px;
+    background: #e9f5ec;
+    border: 1px solid #b7d7be;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.error {
+    padding: 10px 12px;
+    background: #fdecec;
+    border: 1px solid #f0b4b4;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.keep-lines {
+    white-space: pre-line;
+}
+
+.hidden {
+    display: none;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Phone */
+@media (max-width: 700px) {
+    .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    header {
+        padding: 10px 12px;
+    }
+
+    main {
+        margin-top: 16px;
+        padding: 0 12px 32px;
+    }
+
+    section,
+    form,
+    .card {
+        padding: 14px;
+    }
+
+    main button {
+        width: 100%;
+        margin-right: 0;
+    }
+}

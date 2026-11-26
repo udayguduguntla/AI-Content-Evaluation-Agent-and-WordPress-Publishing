@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Article</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="article">
+    <header>
+        <strong id="page-title">Article</strong>
+        <nav>
+            <a href="/dashboard.html">Dashboard</a>
+            <button id="logout" type="button">Log out</button>
+        </nav>
+    </header>
+    <main>
+        <p id="message" class="error hidden"></p>
+        <section id="summary"></section>
+        <section>
+            <h2>Actions</h2>
+            <button id="process" type="button">Process document</button>
+            <button id="evaluate" type="button">Evaluate</button>
+            <button id="resubmit" type="button">Resubmit document</button>
+            <button id="publish" type="button">Publish</button>
+            <button id="accept-tags" type="button">Use suggested tags</button>
+            <button id="keep-tags" type="button">Keep my tags</button>
+        </section>
+        <section>
+            <h2>Add or retry images</h2>
+            <form id="asset-form">
+                <input id="more-images" type="file" accept="image/*" multiple>
+                <label for="more-featured">Featured filename, optional</label>
+                <input id="more-featured">
+                <button type="submit">Upload images</button>
+            </form>
+        </section>
+        <section id="assets"><h2>Images</h2></section>
+        <section id="revisions"><h2>Revisions</h2></section>
+        <section id="evaluations"><h2>Evaluations</h2></section>
+        <section id="publishing"><h2>Publishing</h2></section>
+    </main>
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Submit article</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="submit">
+    <header>
+        <strong>Submit article</strong>
+        <nav>
+            <a href="/dashboard.html">Dashboard</a>
+            <button id="logout" type="button">Log out</button>
+        </nav>
+    </header>
+    <main>
+        <p id="message" class="error hidden"></p>
+        <p id="share-note"></p>
+        <form id="article-form">
+            <label for="title">Article title</label>
+            <input id="title" required>
+            <label for="docs-url">Google Docs URL</label>
+            <input id="docs-url" required>
+            <label for="site">WordPress website</label>
+            <select id="site" required></select>
+            <div class="row">
+                <div>
+                    <label for="primary">Primary keyword</label>
+                    <input id="primary" required>
+                </div>
+                <div>
+                    <label for="secondary">Secondary keywords</label>
+                    <input id="secondary" placeholder="keyword one, keyword two">
+                </div>
+            </div>
+            <label for="min-words">Minimum word count</label>
+            <input id="min-words" type="number" min="1" value="800" required>
+            <label for="instructions">Additional SEO instructions</label>
+            <textarea id="instructions"></textarea>
+            <div class="row">
+                <div>
+                    <label for="categories">Categories</label>
+                    <input id="categories" placeholder="News, Guides">
+                </div>
+                <div>
+                    <label for="tags">Tags</label>
+                    <input id="tags" placeholder="ai, automation">
+                </div>
+            </div>
+            <label for="publish-type">Publishing type</label>
+            <select id="publish-type">
+                <option value="immediate">Publish immediately</option>
+                <option value="scheduled">Schedule</option>
+            </select>
+            <div id="schedule-box" class="hidden row">
+                <div>
+                    <label for="schedule-date">Date</label>
+                    <input id="schedule-date" type="date">
+                </div>
+                <div>
+                    <label for="schedule-time">Time</label>
+                    <input id="schedule-time" type="time">
+                </div>
+            </div>
+            <label for="images">Article images</label>
+            <input id="images" type="file" accept="image/*" multiple>
+            <label for="featured">Featured image filename</label>
+            <input id="featured" placeholder="photo.jpg">
+            <p>Inside the Google Doc, mark images like <code>&lt;img&gt;photo.jpg&lt;/img&gt;</code>.</p>
+            <button type="submit">Submit article</button>
+        </form>
+    </main>
+    <script src="/js/app.js"></script>
+</body>
+</html>

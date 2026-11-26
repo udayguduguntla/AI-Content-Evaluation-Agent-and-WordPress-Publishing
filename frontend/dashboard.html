@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="dashboard">
+    <header>
+        <strong id="who"></strong>
+        <nav>
+            <a href="/submit.html">New article</a>
+            <a id="sites-link" class="hidden" href="/sites.html">Websites</a>
+            <button id="logout" type="button">Log out</button>
+        </nav>
+    </header>
+    <main>
+        <p id="message" class="error hidden"></p>
+        <section id="admin-box" class="hidden">
+            <h2>Add a writer</h2>
+            <form id="writer-form">
+                <label for="full-name">Name</label>
+                <input id="full-name" required>
+                <label for="writer-email">Email</label>
+                <input id="writer-email" type="email" required>
+                <label for="writer-password">Password</label>
+                <input id="writer-password" type="password" required>
+                <button type="submit">Create writer</button>
+            </form>
+            <h2>Writers</h2>
+            <div id="user-list"></div>
+        </section>
+        <section>
+            <h2>Articles</h2>
+            <label for="status-filter">Status</label>
+            <select id="status-filter">
+                <option value="">All</option>
+                <option>submitted</option>
+                <option>processing</option>
+                <option>revision_required</option>
+                <option>approved</option>
+                <option>publishing</option>
+                <option>scheduled</option>
+                <option>published</option>
+                <option>failed</option>
+            </select>
+            <div id="article-list"></div>
+        </section>
+    </main>
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Websites</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="sites">
+    <header>
+        <strong>WordPress websites</strong>
+        <nav>
+            <a href="/dashboard.html">Dashboard</a>
+            <button id="logout" type="button">Log out</button>
+        </nav>
+    </header>
+    <main>
+        <p id="message" class="error hidden"></p>
+        <form id="site-form">
+            <h2 id="site-form-title">Add website</h2>
+            <input id="site-id" type="hidden">
+            <label for="site-name">Website name</label>
+            <input id="site-name" required>
+            <label for="site-url">Website URL</label>
+            <input id="site-url" placeholder="https://example.com" required>
+            <label for="site-user">WordPress username</label>
+            <input id="site-user" required>
+            <label for="site-password">Application password</label>
+            <input id="site-password" type="password">
+            <label for="site-timezone">Timezone</label>
+            <input id="site-timezone" value="Asia/Kolkata" required>
+            <label for="site-seo">SEO guidelines</label>
+            <textarea id="site-seo"></textarea>
+            <label><input id="site-active" type="checkbox" checked> Active</label>
+            <button type="submit">Save website</button>
+        </form>
+        <section>
+            <h2>Registered websites</h2>
+            <div id="site-list"></div>
+        </section>
+    </main>
+    <script src="/js/app.js"></script>
+</body>
+</html>
